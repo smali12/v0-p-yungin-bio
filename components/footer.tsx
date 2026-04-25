@@ -13,11 +13,11 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block">
               <Image
-                src="/images/py-logo.jpg"
+                src="/images/py-logo.png"
                 alt="P Yungin"
-                width={100}
-                height={100}
-                className="w-20 h-20 object-contain invert"
+                width={120}
+                height={120}
+                className="w-28 h-28 object-contain"
               />
             </Link>
             <p className="text-white font-display text-2xl tracking-[0.2em] mt-4">P YUNGIN</p>

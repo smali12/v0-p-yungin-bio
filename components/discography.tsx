@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 const albums = [
   {
@@ -52,8 +53,13 @@ const albums = [
 export function Discography() {
   return (
     <section id="discography" className="bg-[#0a0a0a] relative">
+      {/* Logo watermark */}
+      <div className="absolute top-20 right-8 lg:right-20 opacity-5 pointer-events-none z-0">
+        <Image src="/images/py-logo.png" alt="" width={240} height={240} className="w-48 h-48 object-contain" />
+      </div>
+
       {/* Section header */}
-      <div className="border-t border-b border-white/10 px-8 lg:px-20 py-6 flex items-center justify-between">
+      <div className="border-t border-b border-white/10 px-8 lg:px-20 py-6 flex items-center justify-between relative z-10">
         <div className="flex items-center gap-6">
           <div className="w-3 h-3 bg-[#8B0000]" />
           <h2 className="font-display text-white text-3xl lg:text-4xl tracking-wide">DISCOGRAPHY</h2>

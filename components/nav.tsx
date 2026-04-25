@@ -37,11 +37,11 @@ export function Nav() {
           {/* Logo */}
           <Link href="/" className="relative group flex items-center">
             <Image
-              src="/images/py-logo.jpg"
+              src="/images/py-logo.png"
               alt="P Yungin"
               width={56}
               height={56}
-              className="w-12 h-12 lg:w-14 lg:h-14 object-contain invert"
+              className="w-14 h-14 lg:w-16 lg:h-16 object-contain"
             />
           </Link>
 
@@ -87,8 +87,8 @@ export function Nav() {
         >
           {/* Decorative elements */}
           <div className="absolute top-0 left-0 w-1 h-full bg-[#8B0000]" />
-          <div className="absolute top-20 right-8 opacity-5">
-            <Image src="/images/py-logo.jpg" alt="" width={200} height={200} className="object-contain invert" />
+          <div className="absolute top-20 right-8 opacity-10">
+            <Image src="/images/py-logo.png" alt="" width={200} height={200} className="object-contain" />
           </div>
           
           <nav className="flex flex-col gap-8 items-center relative z-10">

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export function Hero() {
   return (
@@ -24,6 +25,25 @@ export function Hero() {
       
       {/* Red accent stripe */}
       <div className="absolute top-0 left-0 w-2 h-full bg-[#8B0000]" />
+
+      {/* Featured logo in top area */}
+      <div className="absolute top-16 left-8 lg:left-20 z-40">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="logo-shine"
+        >
+          <Image
+            src="/images/py-logo.png"
+            alt="P Yungin"
+            width={140}
+            height={140}
+            className="w-32 h-32 lg:w-40 lg:h-40 object-contain drop-shadow-2xl"
+            priority
+          />
+        </motion.div>
+      </div>
 
       {/* Content — pinned to bottom left */}
       <div className="absolute bottom-0 left-0 right-0 px-8 lg:px-20 pb-20 lg:pb-28">
