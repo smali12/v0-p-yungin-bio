@@ -76,7 +76,7 @@ export function Bio() {
             {[
               { value: '6+', label: 'Projects' },
               { value: '100K+', label: 'Streams' },
-              { value: 'NBA', label: 'Affiliate' },
+              { value: '2021', label: 'Since' },
             ].map((stat, i) => (
               <div key={i} className={`${i > 0 ? 'pl-6 lg:pl-10 border-l border-white/10' : 'pr-6 lg:pr-10'}`}>
                 <p

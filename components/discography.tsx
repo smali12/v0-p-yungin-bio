@@ -3,33 +3,34 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { SpotifyIcon, AppleMusicIcon } from './platform-icons';
 
 const albums = [
   {
-    title: 'RETALIATION',
-    year: '2024',
-    image: '/images/album-retaliation.jpg',
-    type: 'Album',
-    tracks: 14,
-    featured: true,
-  },
-  {
     title: 'KAMREIN',
-    year: '2023',
+    year: '2026',
     image: '/images/album-kamrein.jpg',
     type: 'Album',
     tracks: 12,
+    featured: true,
+  },
+  {
+    title: 'RETALIATION',
+    year: '2025',
+    image: '/images/album-retaliation.jpg',
+    type: 'Album',
+    tracks: 14,
   },
   {
     title: 'ALONE',
-    year: '2023',
+    year: '2024',
     image: '/images/album-alone-ep.jpg',
     type: 'EP',
     tracks: 6,
   },
   {
     title: 'TRENT MODE',
-    year: '2022',
+    year: '2023',
     image: '/images/album-trentmode.jpg',
     type: 'Album',
     tracks: 15,
@@ -42,9 +43,9 @@ const albums = [
     tracks: 10,
   },
   {
-    title: 'DAY OF YOUTH',
+    title: 'LET ME GO HOME ALONE',
     year: '2021',
-    image: '/images/album-doy.jpg',
+    image: '/images/album-let-me-go-home.jpg',
     type: 'Project',
     tracks: 8,
   },
@@ -53,9 +54,9 @@ const albums = [
 export function Discography() {
   return (
     <section id="discography" className="bg-[#0a0a0a] relative">
-      {/* Logo watermark */}
-      <div className="absolute top-20 right-8 lg:right-20 opacity-5 pointer-events-none z-0">
-        <Image src="/images/py-logo.png" alt="" width={240} height={240} className="w-48 h-48 object-contain" />
+      {/* Logo watermark - large and transparent */}
+      <div className="absolute top-1/2 -translate-y-1/2 right-0 lg:right-10 opacity-[0.03] pointer-events-none z-0">
+        <Image src="/images/py-logo.png" alt="" width={800} height={800} className="w-[400px] h-[400px] lg:w-[600px] lg:h-[600px] object-contain" />
       </div>
 
       {/* Section header */}
@@ -81,8 +82,8 @@ export function Discography() {
           {/* Album art */}
           <div className="relative aspect-square lg:aspect-auto lg:h-[700px] overflow-hidden">
             <Image
-              src="/images/album-retaliation.jpg"
-              alt="Retaliation"
+              src="/images/album-kamrein.jpg"
+              alt="Kamrein"
               fill
               className="object-cover object-center"
             />
@@ -99,34 +100,36 @@ export function Discography() {
             
             <span className="tape-label mb-8 self-start">Latest Release</span>
             
-            <p className="text-[#C9A84C] text-xs tracking-[0.4em] font-bold mb-4 uppercase">2024 / 14 Tracks</p>
+            <p className="text-[#C9A84C] text-xs tracking-[0.4em] font-bold mb-4 uppercase">2026 / 12 Tracks</p>
             
             <h3 
               className="font-display text-white leading-none mb-6 glitch"
-              data-text="RETALIATION"
+              data-text="KAMREIN"
               style={{ fontSize: 'clamp(3rem, 8vw, 7rem)' }}
             >
-              RETALIATION
+              KAMREIN
             </h3>
             
             <div className="w-16 h-1 bg-[#8B0000] mb-8" />
             
             <p className="text-white/50 text-base leading-relaxed mb-10 max-w-md">
-              The definitive statement. Sharp writing, commanding delivery, and production built for the streets. His most complete project to date.
+              The latest chapter. P Yungin returns with his most refined project yet. A complete body of work showcasing growth, hunger, and relentless energy.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3 md:gap-4">
               <a
                 href="#"
-                className="rough-edge bg-[#1DB954] text-[#0a0a0a] text-[11px] tracking-[0.2em] font-bold px-8 py-4 hover:brightness-110 transition-all"
+                className="rough-edge bg-[#1DB954] text-[#0a0a0a] text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-8 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
               >
-                SPOTIFY
+                <SpotifyIcon className="w-4 h-4 md:w-5 md:h-5" />
+                <span className="hidden sm:inline">SPOTIFY</span>
               </a>
               <a
                 href="#"
-                className="rough-edge bg-white text-[#0a0a0a] text-[11px] tracking-[0.2em] font-bold px-8 py-4 hover:bg-white/90 transition-all"
+                className="rough-edge bg-[#fc3c44] text-white text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-8 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
               >
-                APPLE MUSIC
+                <AppleMusicIcon className="w-4 h-4 md:w-5 md:h-5" />
+                <span className="hidden sm:inline">APPLE MUSIC</span>
               </a>
             </div>
           </div>
@@ -185,7 +188,7 @@ export function Discography() {
           All projects available on streaming platforms
         </p>
         <div className="flex gap-4">
-          <span className="text-white/20 text-[10px] tracking-[0.15em]">2021 - 2024</span>
+          <span className="text-white/20 text-[10px] tracking-[0.15em]">2021 - 2026</span>
         </div>
       </div>
     </section>

@@ -3,6 +3,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Horst Blackletter Font */
+@font-face {
+  font-family: 'Horst';
+  src: url('/fonts/horst-blackletter.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #0a0a0a;
   --foreground: #f5f5f5;
@@ -124,9 +133,9 @@
   }
 
   .font-display {
-    font-family: var(--font-anton), 'Impact', sans-serif;
+    font-family: 'Horst', var(--font-anton), 'Impact', sans-serif;
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
   }
 }
 

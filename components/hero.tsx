@@ -26,20 +26,19 @@ export function Hero() {
       {/* Red accent stripe */}
       <div className="absolute top-0 left-0 w-2 h-full bg-[#8B0000]" />
 
-      {/* Featured logo in top area */}
-      <div className="absolute top-16 left-8 lg:left-20 z-40">
+      {/* Featured logo - large and semi-transparent background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="logo-shine"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.15, scale: 1 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
         >
           <Image
             src="/images/py-logo.png"
             alt="P Yungin"
-            width={140}
-            height={140}
-            className="w-32 h-32 lg:w-40 lg:h-40 object-contain drop-shadow-2xl"
+            width={800}
+            height={800}
+            className="w-[500px] h-[500px] lg:w-[700px] lg:h-[700px] object-contain"
             priority
           />
         </motion.div>
@@ -54,7 +53,7 @@ export function Hero() {
         >
           {/* Tape label */}
           <div className="mb-6">
-            <span className="tape-label">NBA Affiliate</span>
+            <span className="tape-label">Official Artist</span>
           </div>
 
           {/* Giant distressed name */}
@@ -105,7 +104,7 @@ export function Hero() {
       {/* Bottom corner year stamp */}
       <div className="absolute bottom-8 right-8 lg:right-20">
         <p className="text-white/10 text-[80px] lg:text-[120px] font-display leading-none">
-          25
+          26
         </p>
       </div>
     </section>

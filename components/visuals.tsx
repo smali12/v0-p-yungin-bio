@@ -15,7 +15,7 @@ export function Visuals() {
   return (
     <section id="gallery" className="bg-[#0a0a0a] relative">
       {/* Section header */}
-      <div className="border-t border-b border-white/10 px-8 lg:px-20 py-4 flex items-center justify-between">
+      <div className="border-t border-b border-white/10 px-6 md:px-8 lg:px-20 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <div className="w-3 h-3 bg-[#C9A84C]" />
           <span className="text-[10px] tracking-[0.4em] text-white/50 font-bold uppercase">Gallery</span>
@@ -26,7 +26,7 @@ export function Visuals() {
       </div>
 
       {/* Gallery header */}
-      <div className="px-8 lg:px-20 py-16 relative">
+      <div className="px-6 md:px-8 lg:px-20 py-12 md:py-16 relative">
         <span className="tape-label mb-6 inline-block">Behind The Scenes</span>
         <h2
           className="font-display text-white leading-[0.9] glitch"
