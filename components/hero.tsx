@@ -5,46 +5,76 @@ import { motion } from 'framer-motion';
 
 export function Hero() {
   return (
-    <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center justify-center">
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+    <section className="relative w-full h-screen min-h-[700px] overflow-hidden">
+      {/* Full-bleed background photo */}
+      <Image
+        src="/images/portrait-2.jpeg"
+        alt="P Yungin"
+        fill
+        priority
+        className="object-cover object-center"
+      />
+
+      {/* Heavy dark overlay — bottom is darker so text pops */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
+      <div className="absolute inset-0 bg-[#0a0a0a]/20" />
+
+      {/* Content — pinned to bottom */}
+      <div className="absolute bottom-0 left-0 right-0 px-6 lg:px-16 pb-14 lg:pb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+        >
+          {/* Label line */}
+          <p className="text-[#C9A84C] text-[10px] tracking-[0.35em] font-semibold mb-4 uppercase">
+            Official Artist
+          </p>
+
+          {/* Giant name */}
+          <h1
+            className="font-display text-white leading-none mb-6"
+            style={{ fontSize: 'clamp(4rem, 14vw, 13rem)' }}
           >
-            <h1 className="font-anton text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-6">
-              P<br />
-              <span className="text-accent">YUNGIN</span>
-            </h1>
-            <p className="text-lg text-foreground/80 mb-8 max-w-md leading-relaxed">
-              Rising artist crafting bold soundscapes and authentic narratives. From studio sessions to live performances, delivering raw talent and undeniable presence.
+            P&nbsp;YUNGIN
+          </h1>
+
+          {/* Divider + tagline row */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 mb-8">
+            <div className="h-px w-16 bg-[#8B0000]" />
+            <p className="text-white/50 text-sm tracking-widest uppercase font-medium">
+              Rap &nbsp;/&nbsp; Hip-Hop &nbsp;/&nbsp; Trap
             </p>
-            <div className="flex gap-4">
-              <button className="bg-accent text-accent-foreground px-8 py-3 font-semibold hover:bg-accent/90 transition">
-                Stream Now
-              </button>
-              <button className="border border-accent text-accent px-8 py-3 font-semibold hover:bg-accent/10 transition">
-                Learn More
-              </button>
-            </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative h-96 lg:h-full min-h-96"
-          >
-            <Image
-              src="/images/profile-1.jpeg"
-              alt="P Yungin"
-              fill
-              className="object-cover rounded-lg"
-            />
-          </motion.div>
-        </div>
+          </div>
+
+          {/* CTA row */}
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="#music"
+              className="bg-[#8B0000] text-white text-[11px] tracking-[0.2em] font-semibold px-8 py-3 hover:bg-[#a80000] transition-colors duration-200"
+            >
+              LISTEN NOW
+            </a>
+            <a
+              href="#about"
+              className="border border-white/30 text-white text-[11px] tracking-[0.2em] font-semibold px-8 py-3 hover:border-white/70 transition-colors duration-200"
+            >
+              MORE
+            </a>
+          </div>
+        </motion.div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 right-8 lg:right-16 flex flex-col items-center gap-2"
+      >
+        <div className="w-px h-12 bg-white/20" />
+        <span className="text-white/30 text-[9px] tracking-[0.3em] rotate-90 origin-center translate-x-3">SCROLL</span>
+      </motion.div>
     </section>
   );
 }

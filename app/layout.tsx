@@ -3,8 +3,8 @@ import { Anton, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const anton = Anton({ subsets: ["latin"], weight: "400" });
-const inter = Inter({ subsets: ["latin"] });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: 'P Yungin | Official Artist',
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background scroll-smooth">
+    <html lang="en" className="bg-[#0a0a0a] scroll-smooth">
       <body className={`${anton.variable} ${inter.variable} font-sans antialiased text-foreground`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

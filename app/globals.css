@@ -75,8 +75,8 @@
 }
 
 @theme inline {
-  --font-sans: 'var(--font-inter)';
-  --font-mono: 'var(--font-inter)';
+  --font-sans: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-inter), monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -121,7 +121,11 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' result='noise'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23000' opacity='0.03' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-attachment: fixed;
+  }
+
+  .font-display {
+    font-family: var(--font-anton), 'Impact', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 }

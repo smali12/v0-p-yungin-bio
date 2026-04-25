@@ -9,7 +9,7 @@ import { Footer } from '@/components/footer';
 
 export default function Home() {
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-[#0a0a0a] text-white overflow-x-hidden">
       <Nav />
       <Hero />
       <LatestRelease />
