@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,11 +35,14 @@ export function Nav() {
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="relative group">
-            <span className="font-display text-white text-2xl lg:text-3xl tracking-wider glitch" data-text="PY">
-              PY
-            </span>
-            <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-[#8B0000] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+          <Link href="/" className="relative group flex items-center">
+            <Image
+              src="/images/py-logo.jpg"
+              alt="P Yungin"
+              width={56}
+              height={56}
+              className="w-12 h-12 lg:w-14 lg:h-14 object-contain invert"
+            />
           </Link>
 
           {/* Desktop nav */}
@@ -83,8 +87,8 @@ export function Nav() {
         >
           {/* Decorative elements */}
           <div className="absolute top-0 left-0 w-1 h-full bg-[#8B0000]" />
-          <div className="absolute top-20 right-8 text-white/5 text-[200px] font-display leading-none">
-            PY
+          <div className="absolute top-20 right-8 opacity-5">
+            <Image src="/images/py-logo.jpg" alt="" width={200} height={200} className="object-contain invert" />
           </div>
           
           <nav className="flex flex-col gap-8 items-center relative z-10">

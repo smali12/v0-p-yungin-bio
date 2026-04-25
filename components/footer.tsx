@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function Footer() {
   return (
@@ -10,9 +11,16 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Logo section */}
           <div className="lg:col-span-2">
-            <Link href="/" className="font-display text-white text-4xl lg:text-5xl tracking-wider glitch inline-block" data-text="P YUNGIN">
-              P YUNGIN
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/py-logo.jpg"
+                alt="P Yungin"
+                width={100}
+                height={100}
+                className="w-20 h-20 object-contain invert"
+              />
             </Link>
+            <p className="text-white font-display text-2xl tracking-[0.2em] mt-4">P YUNGIN</p>
             <p className="text-white/30 text-sm mt-6 max-w-sm leading-relaxed">
               Official website. Music, merchandise, and more. Baton Rouge to the world.
             </p>
