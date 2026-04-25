@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,80 +15,110 @@ export function Nav() {
   }, []);
 
   const links = [
-    { label: 'MUSIC', href: '#music' },
-    { label: 'ABOUT', href: '#about' },
-    { label: 'GALLERY', href: '#gallery' },
-    { label: 'CONNECT', href: '#connect' },
+    { label: 'MUSIC', href: '/#music' },
+    { label: 'DISCOGRAPHY', href: '/#discography' },
+    { label: 'ABOUT', href: '/#about' },
+    { label: 'GALLERY', href: '/#gallery' },
+    { label: 'SHOP', href: '/shop' },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-white/5' : 'bg-transparent'
+        scrolled ? 'bg-[#0a0a0a]/98 backdrop-blur-md border-b border-white/10' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      {/* Top accent line */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#8B0000] via-[#C9A84C] to-[#8B0000]" />
+      
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#" className="font-display text-white text-2xl lg:text-3xl tracking-wider">
-            P YUNGIN
-          </a>
+          {/* Logo */}
+          <Link href="/" className="relative group">
+            <span className="font-display text-white text-2xl lg:text-3xl tracking-wider glitch" data-text="PY">
+              PY
+            </span>
+            <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-[#8B0000] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+          </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-8">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.label}
                 href={l.href}
-                className="text-[11px] tracking-[0.2em] text-white/60 hover:text-white transition-colors duration-200 font-semibold"
+                className="relative text-[11px] tracking-[0.25em] text-white/60 hover:text-white transition-colors duration-200 font-bold group"
               >
                 {l.label}
-              </a>
+                <span className="absolute -bottom-1 left-0 w-full h-px bg-[#C9A84C] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+              </Link>
             ))}
-            <a
-              href="#connect"
-              className="text-[11px] tracking-[0.2em] font-semibold bg-[#8B0000] text-white px-5 py-2.5 hover:bg-[#a00000] transition-colors duration-200"
+            <Link
+              href="/#connect"
+              className="rough-edge text-[10px] tracking-[0.2em] font-bold bg-[#8B0000] text-white px-6 py-3 hover:bg-[#a00000] transition-colors duration-200"
             >
-              BOOKING
-            </a>
+              BOOK NOW
+            </Link>
           </nav>
 
           {/* Mobile hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="lg:hidden flex flex-col gap-1.5 p-2 relative z-50"
             aria-label="Toggle menu"
           >
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${open ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${open ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${open ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${open ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — full screen takeover */}
       {open && (
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-[#0a0a0a] border-t border-white/10 px-6 py-6 flex flex-col gap-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="lg:hidden fixed inset-0 bg-[#0a0a0a] z-40 flex flex-col justify-center items-center"
         >
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="text-[11px] tracking-[0.2em] text-white/70 hover:text-white font-semibold"
+          {/* Decorative elements */}
+          <div className="absolute top-0 left-0 w-1 h-full bg-[#8B0000]" />
+          <div className="absolute top-20 right-8 text-white/5 text-[200px] font-display leading-none">
+            PY
+          </div>
+          
+          <nav className="flex flex-col gap-8 items-center relative z-10">
+            {links.map((l, i) => (
+              <motion.div
+                key={l.label}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="text-2xl tracking-[0.3em] text-white/80 hover:text-[#C9A84C] font-bold transition-colors"
+                >
+                  {l.label}
+                </Link>
+              </motion.div>
+            ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-8"
             >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#connect"
-            onClick={() => setOpen(false)}
-            className="text-[11px] tracking-[0.2em] font-semibold bg-[#8B0000] text-white px-5 py-2.5 text-center"
-          >
-            BOOKING
-          </a>
+              <Link
+                href="/#connect"
+                onClick={() => setOpen(false)}
+                className="rough-edge text-sm tracking-[0.2em] font-bold bg-[#8B0000] text-white px-10 py-4"
+              >
+                BOOK NOW
+              </Link>
+            </motion.div>
+          </nav>
         </motion.div>
       )}
     </header>
