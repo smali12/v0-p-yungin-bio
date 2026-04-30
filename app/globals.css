@@ -3,15 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Horst Blackletter Font */
-@font-face {
-  font-family: 'Horst';
-  src: url('/fonts/horst-blackletter.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --background: #0a0a0a;
   --foreground: #f5f5f5;
@@ -133,9 +124,14 @@
   }
 
   .font-display {
-    font-family: 'Horst', var(--font-anton), 'Impact', sans-serif;
+    font-family: var(--font-horst), 'Horst', var(--font-anton), 'Impact', sans-serif;
     font-weight: 400;
     letter-spacing: 0.02em;
+  }
+  
+  .font-horst {
+    font-family: var(--font-horst), 'Horst', sans-serif;
+    font-weight: 400;
   }
 }
 
@@ -304,4 +300,45 @@
 @keyframes logo-shine-pulse {
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
+}
+
+/* Smoke animation for logo hover */
+@keyframes smoke-rise-1 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-15px) translateX(5px) scale(1.5); opacity: 0.3; }
+  100% { transform: translateY(-30px) translateX(-3px) scale(2); opacity: 0; }
+}
+
+@keyframes smoke-rise-2 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-20px) translateX(-8px) scale(1.8); opacity: 0.25; }
+  100% { transform: translateY(-40px) translateX(5px) scale(2.5); opacity: 0; }
+}
+
+@keyframes smoke-rise-3 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-18px) translateX(6px) scale(1.6); opacity: 0.28; }
+  100% { transform: translateY(-35px) translateX(-4px) scale(2.2); opacity: 0; }
+}
+
+@keyframes smoke-rise-4 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-25px) translateX(10px) scale(2); opacity: 0.2; }
+  100% { transform: translateY(-50px) translateX(-6px) scale(3); opacity: 0; }
+}
+
+.animate-smoke-1 {
+  animation: smoke-rise-1 2s ease-out infinite;
+}
+
+.animate-smoke-2 {
+  animation: smoke-rise-2 2.5s ease-out infinite;
+}
+
+.animate-smoke-3 {
+  animation: smoke-rise-3 2s ease-out infinite;
+}
+
+.animate-smoke-4 {
+  animation: smoke-rise-4 3s ease-out infinite;
 }

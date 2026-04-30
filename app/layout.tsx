@@ -1,10 +1,24 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Anton, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const horst = localFont({ 
+  src: '../public/fonts/horst-blackletter.ttf',
+  variable: '--font-horst',
+  weight: '400',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+}
 
 export const metadata: Metadata = {
   title: 'P Yungin | Official Artist',
@@ -36,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-[#0a0a0a] scroll-smooth">
-      <body className={`${anton.variable} ${inter.variable} font-sans antialiased text-foreground`}>
+      <body className={`${horst.variable} ${anton.variable} ${inter.variable} font-sans antialiased text-foreground`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

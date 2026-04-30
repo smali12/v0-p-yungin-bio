@@ -16,8 +16,8 @@ export default function Home() {
       <Nav />
       <Hero />
       <LatestRelease />
-      <Discography />
       <Bio />
+      <Discography />
       <Visuals />
       <Connect />
       <Footer />

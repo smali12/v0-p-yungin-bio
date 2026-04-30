@@ -10,6 +10,8 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-inter)'],
         anton: ['var(--font-anton)'],
+        horst: ['var(--font-horst)', 'Horst', 'sans-serif'],
+        display: ['var(--font-horst)', 'Horst', 'var(--font-anton)', 'Impact', 'sans-serif'],
       },
       colors: {
         background: 'var(--background)',

@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,7 +19,6 @@ export function Nav() {
     { label: 'DISCOGRAPHY', href: '/#discography' },
     { label: 'ABOUT', href: '/#about' },
     { label: 'GALLERY', href: '/#gallery' },
-    { label: 'SHOP', href: '/shop' },
   ];
 
   return (
@@ -34,15 +32,18 @@ export function Nav() {
       
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
+          {/* Logo - text based */}
           <Link href="/" className="relative group flex items-center">
-            <Image
-              src="/images/py-logo.png"
-              alt="P Yungin"
-              width={56}
-              height={56}
-              className="w-14 h-14 lg:w-16 lg:h-16 object-contain"
-            />
+            <span className="font-horst text-white text-xl lg:text-2xl tracking-wider">
+              P YUNGIN
+            </span>
+            {/* Smoke particles on hover */}
+            <span className="absolute -top-4 left-0 right-0 h-16 pointer-events-none overflow-hidden">
+              <span className="absolute bottom-2 left-1/4 w-3 h-3 bg-white/40 rounded-full blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-smoke-1" />
+              <span className="absolute bottom-3 left-1/2 w-4 h-4 bg-white/30 rounded-full blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100 animate-smoke-2" />
+              <span className="absolute bottom-2 right-1/4 w-3 h-3 bg-white/35 rounded-full blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200 animate-smoke-3" />
+              <span className="absolute bottom-4 left-1/3 w-5 h-5 bg-white/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-1000 delay-300 animate-smoke-4" />
+            </span>
           </Link>
 
           {/* Desktop nav */}
@@ -87,9 +88,6 @@ export function Nav() {
         >
           {/* Decorative elements */}
           <div className="absolute top-0 left-0 w-1 h-full bg-[#8B0000]" />
-          <div className="absolute top-20 right-8 opacity-10">
-            <Image src="/images/py-logo.png" alt="" width={200} height={200} className="object-contain" />
-          </div>
           
           <nav className="flex flex-col gap-8 items-center relative z-10">
             {links.map((l, i) => (

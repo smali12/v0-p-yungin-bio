@@ -22,8 +22,8 @@ export function Bio() {
           className="relative w-full aspect-[3/4] lg:aspect-auto lg:min-h-[800px] order-2 lg:order-1 overflow-hidden"
         >
           <Image
-            src="/images/studio-1.jpeg"
-            alt="P Yungin in the studio"
+            src="/images/portrait-1.jpeg"
+            alt="P Yungin"
             fill
             className="object-cover object-top"
           />
@@ -52,42 +52,64 @@ export function Bio() {
           <span className="tape-label mb-8 self-start">Bio</span>
 
           <h2
-            className="font-display text-white leading-[0.9] mb-6"
+            className="font-horst text-white leading-[0.9] mb-6"
             style={{ fontSize: 'clamp(3rem, 6vw, 5.5rem)' }}
           >
             P YUNGIN
           </h2>
           
           <p className="text-[#C9A84C] text-xs tracking-[0.3em] font-bold mb-8 uppercase">
-            Baton Rouge, Louisiana
+            Plaquemine, Louisiana
           </p>
 
           <div className="w-16 h-1 bg-[#8B0000] mb-8" />
 
           <p className="text-white/60 text-base leading-relaxed mb-6 max-w-lg">
-            Hailing from the streets with a pen sharper than most, P Yungin has been putting in work since day one. Every project is a chapter. Raw, honest, and built to last.
+            P Yungin is a rapper, songwriter, and recording artist from Plaquemine, Louisiana. 
+            With a sound rooted in Southern hip-hop and a pen sharpened by street wisdom, 
+            he delivers raw, introspective music that resonates with listeners nationwide.
+          </p>
+          <p className="text-white/60 text-base leading-relaxed mb-6 max-w-lg">
+            Since dropping his first project in 2019, P Yungin has built an impressive catalog 
+            of 14 releases including 11 albums/mixtapes and 3 EPs. From the gritty realism of 
+            "Young N***a Reload" to the refined hunger of "KAMREIN," each project tells a story 
+            of growth, grind, and relentless pursuit of greatness.
           </p>
           <p className="text-white/60 text-base leading-relaxed mb-12 max-w-lg">
-            From the breakout debut to Kamrein and Retaliation, his catalog speaks for itself. In the booth, on stage, or in the streets. P Yungin shows up every time.
+            With NRA Records, P Yungin continues to push boundaries 
+            while staying true to his roots. With millions of streams and a growing dedicated fanbase, 
+            he's proving that authentic artistry still wins in today's game.
           </p>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-0 border-t border-white/10 pt-10">
-            {[
-              { value: '6+', label: 'Projects' },
-              { value: '100K+', label: 'Streams' },
-              { value: '2021', label: 'Since' },
-            ].map((stat, i) => (
-              <div key={i} className={`${i > 0 ? 'pl-6 lg:pl-10 border-l border-white/10' : 'pr-6 lg:pr-10'}`}>
-                <p
-                  className="font-display text-[#C9A84C] leading-none mb-2"
-                  style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
-                >
-                  {stat.value}
-                </p>
-                <p className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-bold">{stat.label}</p>
-              </div>
-            ))}
+          <div className="flex items-stretch gap-0 border-t border-white/10 pt-10">
+            <div className="flex-1 pr-6 lg:pr-10">
+              <p
+                className="text-[#C9A84C] font-bold leading-none mb-2"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
+              >
+                14
+              </p>
+              <p className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-bold">Projects</p>
+            </div>
+            <div className="flex-1 px-6 lg:px-10 border-l border-white/10">
+              <p
+                className="text-[#C9A84C] font-bold leading-none mb-2"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
+              >
+                35M+
+              </p>
+              <p className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-bold">Streams</p>
+            </div>
+            <div className="flex-1 pl-6 lg:pl-10 border-l border-white/10">
+              <p
+                className="text-[#C9A84C] font-bold leading-none mb-2"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
+              >
+                2019
+              </p>
+              <p className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-bold">Since</p>
+            </div>
           </div>
         </motion.div>
       </div>

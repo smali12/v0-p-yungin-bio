@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { SpotifyIcon, AppleMusicIcon, YouTubeIcon } from './platform-icons';
 
 export function Footer() {
@@ -11,28 +10,13 @@ export function Footer() {
       <div className="px-8 lg:px-20 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Logo section */}
-          <div className="lg:col-span-2 relative">
-            {/* Large transparent logo watermark */}
-            <div className="absolute -top-10 -left-10 opacity-5 pointer-events-none hidden lg:block">
-              <Image src="/images/py-logo.png" alt="" width={400} height={400} className="w-80 h-80 object-contain" />
-            </div>
-            <Link href="/" className="inline-block relative z-10">
-              <Image
-                src="/images/py-logo.png"
-                alt="P Yungin"
-                width={140}
-                height={140}
-                className="w-32 h-32 md:w-36 md:h-36 object-contain"
-              />
+          <div className="lg:col-span-2">
+            <Link href="/" className="inline-block">
+              <span className="font-horst text-white text-3xl tracking-[0.2em]">P YUNGIN</span>
             </Link>
-            <p className="text-white font-display text-2xl tracking-[0.2em] mt-4">P YUNGIN</p>
             <p className="text-white/30 text-sm mt-6 max-w-sm leading-relaxed">
-              Official website. Music, merchandise, and more. Baton Rouge to the world.
+              Official website. Music, merchandise, and more.
             </p>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="w-8 h-1 bg-[#8B0000]" />
-              <span className="text-white/20 text-[10px] tracking-[0.3em] uppercase font-bold">Baton Rouge</span>
-            </div>
           </div>
 
           {/* Navigation */}

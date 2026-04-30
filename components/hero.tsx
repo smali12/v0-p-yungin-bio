@@ -1,19 +1,14 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 export function Hero() {
   return (
     <section className="relative w-full h-screen min-h-[800px] overflow-hidden">
       {/* Full-bleed background photo */}
-      <Image
-        src="/images/portrait-2.jpeg"
-        alt="P Yungin"
-        fill
-        priority
-        className="object-cover object-top"
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/images/portrait-2.jpeg)' }}
       />
 
       {/* Harsh gradient overlays for grunge feel */}
@@ -24,69 +19,42 @@ export function Hero() {
       <div className="absolute inset-0 scan-lines opacity-30" />
       
       {/* Red accent stripe */}
-      <div className="absolute top-0 left-0 w-2 h-full bg-[#8B0000]" />
+      <div className="absolute top-0 left-0 w-1 sm:w-2 h-full bg-[#8B0000]" />
 
-      {/* Featured logo - large and semi-transparent background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.15, scale: 1 }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-        >
-          <Image
-            src="/images/py-logo.png"
-            alt="P Yungin"
-            width={800}
-            height={800}
-            className="w-[500px] h-[500px] lg:w-[700px] lg:h-[700px] object-contain"
-            priority
-          />
-        </motion.div>
-      </div>
-
-      {/* Content — pinned to bottom left */}
-      <div className="absolute bottom-0 left-0 right-0 px-8 lg:px-20 pb-20 lg:pb-28">
+      {/* Content — centered on mobile, bottom-left on desktop */}
+      <div className="absolute inset-0 flex items-center sm:items-end justify-center sm:justify-start px-6 sm:px-8 lg:px-20 pb-20 sm:pb-20 lg:pb-28">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut' }}
+          className="sm:text-left text-center w-full max-w-full"
         >
           {/* Tape label */}
-          <div className="mb-6">
-            <span className="tape-label">Official Artist</span>
+          <div className="mb-4 sm:mb-6 flex sm:justify-start justify-center">
+            <span className="tape-label text-xs sm:text-[10px]">Official Artist</span>
           </div>
 
           {/* Giant distressed name */}
           <h1
-            className="font-display text-white leading-[0.85] mb-4 glitch tracking-tight"
+            className="font-horst text-white leading-[0.85] mb-4 sm:mb-6 glitch tracking-tight"
             data-text="P YUNGIN"
-            style={{ fontSize: 'clamp(5rem, 18vw, 16rem)' }}
+            style={{ fontSize: 'clamp(3rem, 15vw, 16rem)' }}
           >
             P YUNGIN
           </h1>
 
-          {/* Marker underline tagline */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-10">
-            <p className="text-white/70 text-sm tracking-[0.3em] uppercase font-bold">
-              <span className="marker-underline">Baton Rouge</span>
-            </p>
-            <div className="hidden sm:block h-4 w-px bg-white/20" />
-            <p className="text-white/40 text-xs tracking-[0.2em] uppercase">
-              Rap / Trap / Street
-            </p>
-          </div>
 
           {/* CTA row — raw buttons */}
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3 sm:gap-4 justify-center sm:justify-start">
             <a
               href="#music"
-              className="rough-edge bg-[#8B0000] text-white text-[11px] tracking-[0.25em] font-bold px-10 py-4 hover:bg-[#a00000] transition-colors duration-200 uppercase"
+              className="rough-edge bg-[#8B0000] text-white text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.25em] font-bold px-6 sm:px-10 py-3 sm:py-4 hover:bg-[#a00000] transition-colors duration-200 uppercase"
             >
               Stream Now
             </a>
             <a
               href="/shop"
-              className="rough-edge border-2 border-white/40 text-white text-[11px] tracking-[0.25em] font-bold px-10 py-4 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all duration-200 uppercase"
+              className="rough-edge border-2 border-white/40 text-white text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.25em] font-bold px-6 sm:px-10 py-3 sm:py-4 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all duration-200 uppercase"
             >
               Shop
             </a>
@@ -102,8 +70,8 @@ export function Hero() {
       </div>
 
       {/* Bottom corner year stamp */}
-      <div className="absolute bottom-8 right-8 lg:right-20">
-        <p className="text-white/10 text-[80px] lg:text-[120px] font-display leading-none">
+      <div className="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 lg:right-20">
+        <p className="text-white/10 text-[50px] sm:text-[80px] lg:text-[120px] font-horst leading-none">
           26
         </p>
       </div>

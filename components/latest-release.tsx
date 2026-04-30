@@ -10,15 +10,41 @@ export function LatestRelease() {
       {/* Red accent line */}
       <div className="absolute top-0 right-0 w-1 h-full bg-[#8B0000] hidden lg:block" />
       
-      {/* Large transparent logo watermark */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
-        <Image src="/images/py-logo.png" alt="" width={600} height={600} className="w-[400px] h-[400px] lg:w-[600px] lg:h-[600px] object-contain" />
-      </div>
-      
       {/* Section header */}
       <div className="border-t border-b border-white/10 px-6 md:px-8 lg:px-20 py-4 flex items-center gap-4 md:gap-6">
         <div className="w-3 h-3 bg-[#C9A84C]" />
         <span className="text-[10px] tracking-[0.4em] text-white/50 font-bold uppercase">New Music</span>
+      </div>
+
+      {/* Music Video Embed */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="relative w-full aspect-video bg-black overflow-hidden"
+      >
+        <iframe
+          src="https://www.youtube.com/embed/BDIk9F2njWI?autoplay=0&rel=0&modestbranding=1"
+          title="P Yungin - I Want Me A Grammy (Official Music Video)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="absolute inset-0 w-full h-full border-0"
+        />
+        {/* Scan lines overlay */}
+        <div className="absolute inset-0 scan-lines opacity-10 pointer-events-none" />
+      </motion.div>
+
+      {/* Video Info Bar */}
+      <div className="border-b border-white/10 px-6 md:px-8 lg:px-20 py-4 flex items-center justify-between bg-[#080808]">
+        <div className="flex items-center gap-4">
+          <div className="w-2 h-2 bg-[#FF0000] animate-pulse" />
+          <span className="text-white/60 text-xs tracking-[0.2em] font-bold uppercase">Official Music Video</span>
+        </div>
+        <div className="flex items-center gap-6">
+          <span className="text-[#C9A84C] text-[10px] tracking-[0.2em] font-bold uppercase">KAMREIN (2026)</span>
+          <span className="text-white/30 text-[10px] tracking-[0.15em]">P YUNGIN</span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -28,7 +54,7 @@ export function LatestRelease() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="relative aspect-square lg:aspect-auto lg:min-h-[650px] overflow-hidden"
+          className="relative aspect-square lg:aspect-auto lg:min-h-[650px] overflow-hidden order-2 lg:order-1"
         >
           <Image
             src="/images/album-kamrein.jpg"
@@ -48,7 +74,7 @@ export function LatestRelease() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="flex flex-col justify-center px-6 md:px-10 lg:px-20 py-12 md:py-16 lg:py-24 bg-[#080808] relative"
+          className="flex flex-col justify-center px-6 md:px-10 lg:px-20 py-12 md:py-16 lg:py-24 bg-[#080808] relative order-1 lg:order-2"
         >
           {/* Corner decorations */}
           <div className="absolute top-8 right-8 w-12 h-12 border-t border-r border-white/10 hidden md:block" />
@@ -59,7 +85,7 @@ export function LatestRelease() {
           <p className="text-[#C9A84C] text-xs tracking-[0.4em] font-bold mb-3 md:mb-4 uppercase">Album / 2026</p>
           
           <h2
-            className="font-display text-white leading-[0.9] mb-4 md:mb-6 glitch"
+            className="font-horst text-white leading-[0.9] mb-4 md:mb-6 glitch"
             data-text="KAMREIN"
             style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)' }}
           >
@@ -75,21 +101,27 @@ export function LatestRelease() {
           {/* Platform buttons with icons */}
           <div className="flex flex-wrap gap-3 md:gap-4">
             <a
-              href="#"
+              href="https://open.spotify.com/artist/P.Yungin"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rough-edge bg-[#1DB954] text-[#0a0a0a] text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-6 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
             >
               <SpotifyIcon className="w-4 h-4 md:w-5 md:h-5" />
               <span className="hidden sm:inline">SPOTIFY</span>
             </a>
             <a
-              href="#"
+              href="https://music.apple.com/artist/p-yungin"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rough-edge bg-[#fc3c44] text-white text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-6 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
             >
               <AppleMusicIcon className="w-4 h-4 md:w-5 md:h-5" />
               <span className="hidden sm:inline">APPLE MUSIC</span>
             </a>
             <a
-              href="#"
+              href="https://www.youtube.com/watch?v=BDIk9F2njWI"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rough-edge bg-[#FF0000] text-white text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-6 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
             >
               <YouTubeIcon className="w-4 h-4 md:w-5 md:h-5" />
@@ -101,7 +133,7 @@ export function LatestRelease() {
           <div className="flex items-center gap-6 mt-8 pt-6 border-t border-white/10">
             <span className="text-white/30 text-[10px] tracking-[0.2em] uppercase">Also on</span>
             <div className="flex items-center gap-4">
-              <a href="#" className="text-white/40 hover:text-[#00FFFF] transition-colors">
+              <a href="https://soundcloud.com/p-yungin" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#FF5500] transition-colors">
                 <TidalIcon className="w-5 h-5" />
               </a>
               <a href="#" className="text-white/40 hover:text-[#FF9900] transition-colors">
