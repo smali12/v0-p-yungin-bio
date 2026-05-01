@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AdminSidebar } from './admin-sidebar';
 import { EventsAdmin } from './events-admin';
@@ -8,9 +8,9 @@ import { SubscribersAdmin } from './subscribers-admin';
 import { PageEditor } from './page-editor';
 import { toast } from 'sonner';
 import { 
-  Plus, Search, Filter, MoreVertical, Edit2, Trash2, 
-  Copy, Eye, EyeOff, Globe, Lock, UserPlus, Upload,
-  X, Save, ArrowLeft, ArrowRight, Zap, Sparkles, FileText,
+  Plus, Search, Filter, Edit2, Trash2, 
+  Copy, Eye, Globe, Lock, UserPlus, Upload,
+  X, Save, ArrowLeft, ArrowRight, FileText,
   Check, Loader2, Users, Calendar, Database, Music, BarChart3,
   ExternalLink, Image as ImageIcon
 } from 'lucide-react';
@@ -31,22 +31,6 @@ interface Page {
   slug: string;
   status: 'published' | 'draft';
   updatedAt: string;
-}
-
-interface MediaItem {
-  id: string;
-  name: string;
-  type: 'image' | 'video' | 'document';
-  url: string;
-  size: string;
-  uploadedAt: string;
-}
-
-interface AIModel {
-  id: string;
-  name: string;
-  description: string;
-  supported: boolean;
 }
 
 // Real data from API
@@ -79,12 +63,6 @@ const realUsers: User[] = [
   { id: '1', name: 'Admin User', email: 'admin@pyungin.com', role: 'admin', status: 'active', lastLogin: '2026-04-26' },
 ];
 
-const aiModels: AIModel[] = [
-  { id: 'minimax-m2.7', name: 'MiniMax-M2.7', description: 'Latest flagship model with enhanced reasoning', supported: true },
-  { id: 'minimax-m2.5', name: 'MiniMax-M2.5', description: 'High performance for complex tasks', supported: true },
-  { id: 'minimax-m2.1', name: 'MiniMax-M2.1', description: 'Strong coding and multi-language capabilities', supported: true },
-];
-
 export function AdminPanel() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -103,15 +81,6 @@ export function AdminPanel() {
   // Page management state
   const [pages, setPages] = useState<Page[]>([]);
   const [selectedPage, setSelectedPage] = useState<Page | null>(null);
-  
-  // AI Generator state
-  const [aiPrompt, setAiPrompt] = useState('');
-  const [aiSystemPrompt, setAiSystemPrompt] = useState('You are a professional music publicist helping to write artist bios, press releases, and marketing copy.');
-  const [aiResponse, setAiResponse] = useState<string>('');
-  const [aiThinking, setAiThinking] = useState<string>('');
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiError, setAiError] = useState<string>('');
-  const [showThinking, setShowThinking] = useState(false);
 
   // Load real CMS data
   useEffect(() => {
@@ -152,42 +121,6 @@ export function AdminPanel() {
       setSaveStatus('error');
     } finally {
       setSaving(false);
-    }
-  };
-
-  // AI Generator function
-  const generateWithAI = async () => {
-    if (!aiPrompt.trim()) return;
-    
-    setAiLoading(true);
-    setAiError('');
-    setAiResponse('');
-    setAiThinking('');
-    setShowThinking(false);
-
-    try {
-      const res = await fetch('/api/minimax', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          prompt: aiPrompt, 
-          systemPrompt: aiSystemPrompt, 
-          maxTokens: 2000 
-        }),
-      });
-
-      const data = await res.json();
-      
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to generate');
-      }
-
-      setAiResponse(data.text || '');
-      setAiThinking(data.thinking || '');
-    } catch (err) {
-      setAiError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
-      setAiLoading(false);
     }
   };
 
@@ -243,7 +176,6 @@ export function AdminPanel() {
               <DashboardPanel 
                 key="dashboard" 
                 cmsData={cmsData}
-                onQuickAI={() => setActiveTab('ai-generator')}
               />
             )}
             {activeTab === 'pages' && (
@@ -265,23 +197,6 @@ export function AdminPanel() {
             )}
             {activeTab === 'media' && (
               <MediaPanel />
-            )}
-            {activeTab === 'ai-generator' && (
-              <AIGeneratorPanel
-                prompt={aiPrompt}
-                setPrompt={setAiPrompt}
-                systemPrompt={aiSystemPrompt}
-                setSystemPrompt={setAiSystemPrompt}
-                response={aiResponse}
-                thinking={aiThinking}
-                loading={aiLoading}
-                error={aiError}
-                showThinking={showThinking}
-                setShowThinking={setShowThinking}
-                onGenerate={generateWithAI}
-                onCopy={copyToClipboard}
-                models={aiModels}
-              />
             )}
             {activeTab === 'settings' && (
               <SettingsPanel key="settings" />
@@ -325,12 +240,11 @@ export function AdminPanel() {
 }
 
 // Dashboard Panel
-function DashboardPanel({ cmsData, onQuickAI }: { cmsData: CMSData | null; onQuickAI: () => void }) {
+function DashboardPanel({ cmsData }: { cmsData: CMSData | null }) {
   const stats = [
     { label: 'Total Pages', value: cmsData?.pages?.length || 0, change: 'From CMS' },
     { label: 'Bio Set', value: cmsData?.bio?.name ? 'Yes' : 'No', change: cmsData?.bio?.name || 'Not set' },
     { label: 'Social Links', value: cmsData?.connect ? Object.values(cmsData.connect).filter(Boolean).length : 0, change: 'Active' },
-    { label: 'API', value: 'MiniMax', change: 'M2.7 Model' },
   ];
 
   const recentActivity = [
@@ -348,7 +262,7 @@ function DashboardPanel({ cmsData, onQuickAI }: { cmsData: CMSData | null; onQui
       className="space-y-6"
     >
       {/* Stats Grid */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-3 gap-6">
         {stats.map((stat, i) => (
           <div key={i} className="bg-[#0d0d0d] border border-white/10 p-6">
             <p className="text-white/40 text-xs uppercase tracking-wider mb-2">{stat.label}</p>
@@ -358,55 +272,19 @@ function DashboardPanel({ cmsData, onQuickAI }: { cmsData: CMSData | null; onQui
         ))}
       </div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-2 gap-6">
-        {/* Quick AI Generate */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-bold">Quick AI Generate</p>
-              <p className="text-white/40 text-sm">Generate content with MiniMax</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            <button 
-              onClick={onQuickAI}
-              className="w-full p-3 bg-white/5 border border-white/10 text-left text-sm hover:bg-white/10 transition-colors"
-            >
-              Generate Artist Bio
-            </button>
-            <button 
-              onClick={onQuickAI}
-              className="w-full p-3 bg-white/5 border border-white/10 text-left text-sm hover:bg-white/10 transition-colors"
-            >
-              Generate Press Release
-            </button>
-            <button 
-              onClick={onQuickAI}
-              className="w-full p-3 bg-white/5 border border-white/10 text-left text-sm hover:bg-white/10 transition-colors"
-            >
-              Generate Social Captions
-            </button>
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-6">
-          <p className="font-bold mb-4">Current CMS Data</p>
-          <div className="space-y-3">
-            {recentActivity.map((item, i) => (
-              <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                <div>
-                  <p className="text-sm">{item.action}</p>
-                  <p className="text-white/40 text-xs truncate">{item.item}</p>
-                </div>
-                <p className="text-white/30 text-xs">{item.time}</p>
+      {/* Recent Activity */}
+      <div className="bg-[#0d0d0d] border border-white/10 p-6">
+        <p className="font-bold mb-4">Current CMS Data</p>
+        <div className="space-y-3">
+          {recentActivity.map((item, i) => (
+            <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+              <div>
+                <p className="text-sm">{item.action}</p>
+                <p className="text-white/40 text-xs truncate">{item.item}</p>
               </div>
-            ))}
-          </div>
+              <p className="text-white/30 text-xs">{item.time}</p>
+            </div>
+          ))}
         </div>
       </div>
     </motion.div>
@@ -750,180 +628,6 @@ function MediaPanel() {
   );
 }
 
-// AI Generator Panel
-function AIGeneratorPanel({
-  prompt, setPrompt, systemPrompt, setSystemPrompt,
-  response, thinking, loading, error, showThinking, setShowThinking,
-  onGenerate, onCopy, models
-}: {
-  prompt: string;
-  setPrompt: (v: string) => void;
-  systemPrompt: string;
-  setSystemPrompt: (v: string) => void;
-  response: string;
-  thinking: string;
-  loading: boolean;
-  error: string;
-  showThinking: boolean;
-  setShowThinking: (v: boolean) => void;
-  onGenerate: () => void;
-  onCopy: (text: string) => void;
-  models: AIModel[];
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="grid grid-cols-2 gap-6 h-full"
-    >
-      {/* Left - Generator Form */}
-      <div className="space-y-6">
-        {/* MiniMax Badge */}
-        <div className="bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-              <Zap className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-bold">MiniMax AI Generator</p>
-              <p className="text-white/40 text-sm">Powered by MiniMax-M2.7 model</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Model Selection */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-4">
-          <p className="text-xs font-bold tracking-wider text-white/40 mb-3">SELECTED MODEL</p>
-          <select className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:border-[#C9A84C]">
-            {models.filter(m => m.supported).map((model) => (
-              <option key={model.id} value={model.id}>{model.name}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* System Prompt */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-4">
-          <p className="text-xs font-bold tracking-wider text-white/40 mb-3">SYSTEM PROMPT</p>
-          <textarea
-            value={systemPrompt}
-            onChange={(e) => setSystemPrompt(e.target.value)}
-            rows={4}
-            className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm resize-none focus:outline-none focus:border-[#C9A84C]"
-            placeholder="Instructions for the AI..."
-          />
-        </div>
-
-        {/* User Prompt */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-4">
-          <p className="text-xs font-bold tracking-wider text-white/40 mb-3">PROMPT</p>
-          <textarea
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            rows={6}
-            className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm resize-none focus:outline-none focus:border-[#C9A84C]"
-            placeholder="Write a short bio for P Yungin, a rapper from Baltimore..."
-          />
-        </div>
-
-        {/* Generate Button */}
-        <motion.button
-          onClick={onGenerate}
-          disabled={loading || !prompt.trim()}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
-        >
-          {loading ? (
-            <>
-              <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              GENERATING...
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-5 h-5" />
-              GENERATE WITH AI
-            </>
-          )}
-        </motion.button>
-
-        {/* Error */}
-        {error && (
-          <div className="p-4 bg-red-500/20 border border-red-500/30 text-red-400 text-sm">
-            {error}
-          </div>
-        )}
-      </div>
-
-      {/* Right - Output */}
-      <div className="space-y-6">
-        {/* Response Output */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-4 h-64 overflow-auto">
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-xs font-bold tracking-wider text-white/40">GENERATED OUTPUT</p>
-            {response && (
-              <button 
-                onClick={() => onCopy(response)}
-                className="p-2 hover:bg-white/10"
-                title="Copy"
-              >
-                <Copy className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-          {response ? (
-            <p className="text-white/70 text-sm leading-relaxed whitespace-pre-wrap">{response}</p>
-          ) : (
-            <p className="text-white/30 text-sm">Generated content will appear here...</p>
-          )}
-        </div>
-
-        {/* Thinking Process */}
-        {thinking && (
-          <div className="bg-[#0d0d0d] border border-white/10 p-4">
-            <button 
-              onClick={() => setShowThinking(!showThinking)}
-              className="flex items-center gap-2 text-[#C9A84C] text-xs font-bold tracking-wider hover:text-[#d4b65c]"
-            >
-              {showThinking ? '▼' : '▶'} THINKING PROCESS
-            </button>
-            {showThinking && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="mt-3 p-4 bg-black/50 text-white/50 text-xs font-mono whitespace-pre-wrap overflow-auto max-h-48"
-              >
-                {thinking}
-              </motion.div>
-            )}
-          </div>
-        )}
-
-        {/* Templates */}
-        <div className="bg-[#0d0d0d] border border-white/10 p-4">
-          <p className="text-xs font-bold tracking-wider text-white/40 mb-3">QUICK TEMPLATES</p>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              'Artist Bio',
-              'Press Release',
-              'Social Caption',
-              'Album Description',
-            ].map((template) => (
-              <button
-                key={template}
-                onClick={() => setPrompt(`Generate a ${template.toLowerCase()} for P Yungin, a rapper signed to Never Broke Again / Atlantic Records.`)}
-                className="p-3 bg-white/5 border border-white/10 text-sm hover:bg-white/10 text-left transition-colors"
-              >
-                {template}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 // Settings Panel
 function SettingsPanel() {
   return (
@@ -958,21 +662,6 @@ function SettingsPanel() {
             <input
               type="email"
               defaultValue="contact@pyungin.com"
-              className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:border-[#C9A84C]"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* API Settings */}
-      <div className="bg-[#0d0d0d] border border-white/10 p-6">
-        <h3 className="font-bold mb-6">API Settings</h3>
-        <div className="space-y-4">
-          <div>
-            <label className="text-white/40 text-xs uppercase tracking-wider block mb-2">MiniMax API Key</label>
-            <input
-              type="password"
-              placeholder="Enter API key..."
               className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:border-[#C9A84C]"
             />
           </div>

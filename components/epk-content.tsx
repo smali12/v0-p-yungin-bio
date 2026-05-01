@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { InstagramIcon, TikTokIcon, SpotifyIcon, AppleMusicIcon, YouTubeIcon, SoundCloudIcon } from './platform-icons';
-import { AIGen } from './ai-gen';
 
 const stats = [
   { label: 'Streams', value: '50M+' },
@@ -309,20 +308,6 @@ export function EpkContent() {
             <p className="text-white/30 text-xs tracking-[0.3em] uppercase font-bold">Management</p>
             <p className="text-white/60 text-sm mt-2">Never Broke Again / Atlantic Records</p>
           </div>
-        </div>
-      </section>
-
-      {/* AI Bio Generator */}
-      <section className="px-6 md:px-12 lg:px-20 py-16 md:py-24 border-b border-white/10">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-          >
-            <AIGen />
-          </motion.div>
         </div>
       </section>
 

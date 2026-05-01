@@ -1,10 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   LayoutDashboard, FileText, Users, Image, Settings, 
-  ChevronLeft, ChevronRight, Zap, Menu, X, Calendar, Database,
+  ChevronLeft, ChevronRight, Calendar, Database,
   Music, BarChart3, MousePointer
 } from 'lucide-react';
 
@@ -25,7 +24,6 @@ const menuItems = [
   { id: 'subscribers', label: 'Subscribers', icon: Database },
   { id: 'events', label: 'Events', icon: Calendar },
   { id: 'media', label: 'Media', icon: Image },
-  { id: 'ai-generator', label: 'AI Generator', icon: Zap },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
@@ -73,16 +71,6 @@ export function AdminSidebar({ activeTab, onTabChange, collapsed, onCollapsedCha
           );
         })}
       </nav>
-
-      {/* MiniMax Badge */}
-      {!collapsed && (
-        <div className="p-4 border-t border-white/10">
-          <div className="bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 rounded-lg p-3">
-            <p className="text-[10px] text-purple-300 font-bold tracking-wider mb-1">POWERED BY</p>
-            <p className="text-white text-sm font-bold">MiniMax AI</p>
-          </div>
-        </div>
-      )}
     </motion.aside>
   );
 }
