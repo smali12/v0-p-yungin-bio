@@ -90,7 +90,7 @@ export function Connect() {
           {/* Streaming Platforms */}
           <div className="mt-12 pt-12 border-t border-white/10">
             <span className="text-[10px] tracking-[0.3em] text-white/30 font-bold uppercase mb-6 inline-block">Stream & Listen</span>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {platforms.map((p, i) => (
                 <motion.a
                   key={i}
@@ -101,22 +101,10 @@ export function Connect() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
                   viewport={{ once: true }}
-                  className="group relative flex items-center gap-3 p-4 bg-[#111] border border-white/5 hover:border-white/20 hover:bg-[#161616] transition-all duration-300"
+                  className="group flex flex-col items-center justify-center p-5 bg-[#111] border border-white/5 hover:border-white/20 hover:bg-[#161616] transition-all duration-300 aspect-square"
                 >
-                  <p.Icon className="w-6 h-6 flex-shrink-0" style={{ color: p.color }} />
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-[9px] text-white/40 uppercase tracking-wider">Listen on</span>
-                    <span className="text-xs text-white font-medium truncate">{p.label}</span>
-                  </div>
-                  <svg 
-                    className="w-4 h-4 text-white/20 group-hover:text-white/60 absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor" 
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
+                  <p.Icon className="w-8 h-8 mb-3 group-hover:scale-110 transition-transform duration-300" style={{ color: p.color }} />
+                  <span className="text-[10px] text-white/70 font-medium text-center leading-tight">{p.label}</span>
                 </motion.a>
               ))}
             </div>
