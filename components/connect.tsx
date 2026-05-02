@@ -89,7 +89,7 @@ export function Connect() {
           {/* Streaming Platforms */}
           <div className="mt-12 pt-12 border-t border-white/10">
             <span className="text-[10px] tracking-[0.3em] text-white/30 font-bold uppercase mb-6 inline-block">Stream & Listen</span>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
               {platforms.map((p, i) => (
                 <motion.a
                   key={i}
@@ -100,7 +100,7 @@ export function Connect() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
                   viewport={{ once: true }}
-                  className="group relative bg-gradient-to-b from-[#1a1a1a] to-[#0d0d0d] border border-white/10 hover:border-white/25 rounded-lg flex items-center justify-center p-5 transition-all duration-300 hover:scale-[1.03] hover:shadow-xl hover:shadow-black/40"
+                  className="group relative bg-gradient-to-b from-[#1a1a1a] to-[#0d0d0d] border border-white/10 hover:border-white/25 rounded-lg flex items-center justify-center p-6 transition-all duration-300 hover:scale-[1.03] hover:shadow-xl hover:shadow-black/40"
                 >
                   {/* Subtle inner glow */}
                   <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -111,7 +111,7 @@ export function Connect() {
                   <img 
                     src={`/images/badges/${p.label === 'SPOTIFY' ? 'listen on spotify' : p.label === 'APPLE MUSIC' ? 'listen on apple music' : p.label === 'YOUTUBE' ? 'listen on youtube music' : p.label === 'TIDAL' ? 'listen on tidal' : p.label === 'DEEZER' ? 'listen on deezer' : 'listen on amazon music'}.png`}
                     alt={`Listen on ${p.label}`}
-                    className="h-10 w-auto relative z-10 opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+                    className="h-14 w-auto relative z-10 opacity-85 group-hover:opacity-100 transition-opacity duration-300"
                   />
                 </motion.a>
               ))}
