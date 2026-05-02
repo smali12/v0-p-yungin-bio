@@ -188,19 +188,22 @@ export function Discography() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rough-edge bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-all flex items-center px-3 py-2"
+                  className="group relative bg-gradient-to-b from-[#1a1a1a] to-[#111] border border-white/10 hover:border-white/25 rounded-md px-4 py-3 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-black/30"
                 >
+                  {/* Subtle glow effect on hover */}
+                  <div className="absolute inset-0 rounded-md bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  
                   {link.badge ? (
                     <Image 
                       src={link.badge} 
                       alt={`Listen on ${link.name}`} 
                       width={120} 
                       height={40} 
-                      className="h-8 w-auto object-contain"
+                      className="h-8 w-auto object-contain relative z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ width: 'auto', height: '32px' }}
                     />
                   ) : (
-                    <span className="text-white text-xs tracking-wider font-bold uppercase">{link.name}</span>
+                    <span className="text-white/80 group-hover:text-white text-xs tracking-wider font-bold uppercase relative z-10 transition-colors duration-300">{link.name}</span>
                   )}
                 </a>
               ))}
