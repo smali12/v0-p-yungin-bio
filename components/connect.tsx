@@ -105,7 +105,7 @@ export function Connect() {
                   <img 
                     src={`/images/badges/${p.label === 'SPOTIFY' ? 'listen on spotify' : p.label === 'APPLE MUSIC' ? 'listen on apple music' : p.label === 'YOUTUBE' ? 'listen on youtube music' : p.label === 'TIDAL' ? 'listen on tidal' : p.label === 'DEEZER' ? 'listen on deezer' : 'listen on amazon music'}.png`}
                     alt={`Listen on ${p.label}`}
-                    className="h-10 w-auto"
+                    className="h-12 w-full object-contain"
                   />
                 </motion.a>
               ))}
