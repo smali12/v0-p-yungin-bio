@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { InstagramIcon, TikTokIcon, SpotifyIcon, AppleMusicIcon, YouTubeIcon, SoundCloudIcon } from './platform-icons';
+import { InstagramIcon, TikTokIcon, SpotifyIcon, AppleMusicIcon, YouTubeIcon, SoundCloudIcon, TidalIcon, DeezerIcon, AmazonMusicIcon } from './platform-icons';
 
 const socials = [
   { label: 'INSTAGRAM', handle: '@plaqyungin', href: 'https://instagram.com/plaqyungin', Icon: InstagramIcon, color: '#E4405F' },
@@ -11,12 +11,12 @@ const socials = [
 ];
 
 const platforms = [
-  { label: 'SPOTIFY', href: 'https://open.spotify.com/artist/2kxNIMdmDtVtHDAWluq0eN' },
-  { label: 'APPLE MUSIC', href: 'https://music.apple.com/us/artist/p-yungin/1532538175' },
-  { label: 'YOUTUBE', href: 'https://www.youtube.com/@Pyunginn' },
-  { label: 'TIDAL', href: 'https://tidal.com/artist/19137880' },
-  { label: 'DEEZER', href: 'https://www.deezer.com/artist/91495822' },
-  { label: 'AMAZON', href: 'https://music.amazon.com/artist/p-yungin' },
+  { label: 'Spotify', href: 'https://open.spotify.com/artist/2kxNIMdmDtVtHDAWluq0eN', Icon: SpotifyIcon, color: '#1DB954' },
+  { label: 'Apple Music', href: 'https://music.apple.com/us/artist/p-yungin/1532538175', Icon: AppleMusicIcon, color: '#FA2D48' },
+  { label: 'YouTube Music', href: 'https://www.youtube.com/@Pyunginn', Icon: YouTubeIcon, color: '#FF0000' },
+  { label: 'Tidal', href: 'https://tidal.com/artist/19137880', Icon: TidalIcon, color: '#00FFFF' },
+  { label: 'Deezer', href: 'https://www.deezer.com/artist/91495822', Icon: DeezerIcon, color: '#FEAA2D' },
+  { label: 'Amazon Music', href: 'https://music.amazon.com/artist/p-yungin', Icon: AmazonMusicIcon, color: '#00A8E1' },
 ];
 
 export function Connect() {
@@ -88,8 +88,8 @@ export function Connect() {
 
           {/* Streaming Platforms */}
           <div className="mt-12 pt-12 border-t border-white/10">
-            <span className="text-[10px] tracking-[0.3em] text-white/30 font-bold uppercase mb-6 inline-block">Stream & Listen</span>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <span className="text-[10px] tracking-[0.3em] text-white/30 font-bold uppercase mb-8 inline-block">Stream & Listen</span>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {platforms.map((p, i) => (
                 <motion.a
                   key={i}
@@ -100,13 +100,31 @@ export function Connect() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
                   viewport={{ once: true }}
-                  className="rough-edge flex items-center justify-center p-4 hover:brightness-110 transition-all bg-[#111]"
+                  className="group relative flex items-center gap-3 p-4 bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300"
                 >
-                  <img 
-                    src={`/images/badges/${p.label === 'SPOTIFY' ? 'listen on spotify' : p.label === 'APPLE MUSIC' ? 'listen on apple music' : p.label === 'YOUTUBE' ? 'listen on youtube music' : p.label === 'TIDAL' ? 'listen on tidal' : p.label === 'DEEZER' ? 'listen on deezer' : 'listen on amazon music'}.png`}
-                    alt={`Listen on ${p.label}`}
-                    className="h-10 w-auto"
-                  />
+                  <div 
+                    className="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 group-hover:scale-110"
+                    style={{ backgroundColor: `${p.color}15` }}
+                  >
+                    <p.Icon className="w-5 h-5 transition-colors duration-300" style={{ color: p.color }} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-xs tracking-wide text-white/80 font-medium group-hover:text-white transition-colors">
+                      {p.label}
+                    </span>
+                    <span className="text-[10px] text-white/30 group-hover:text-white/50 transition-colors">
+                      Listen now
+                    </span>
+                  </div>
+                  <svg 
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/10 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all duration-300" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor" 
+                    strokeWidth={1.5}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
                 </motion.a>
               ))}
             </div>
