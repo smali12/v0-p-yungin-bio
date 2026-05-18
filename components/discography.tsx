@@ -2,15 +2,16 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { SpotifyIcon, AppleMusicIcon, AmazonMusicIcon, TidalIcon, YouTubeIcon, SoundCloudIcon, DeezerIcon } from './platform-icons';
 
 const kamreinLinks = [
-  { name: 'Spotify', href: 'https://open.spotify.com/album/5EUG8DRV3dbUrWTfXgjH74', badge: '/images/badges/listen on spotify.png' },
-  { name: 'Apple Music', href: 'https://music.apple.com/album/kamrein', badge: '/images/badges/listen on apple music.png' },
-  { name: 'Amazon Music', href: 'https://music.amazon.com/albums/B0GT7JYLD6', badge: '/images/badges/listen on amazon music.png' },
-  { name: 'Tidal', href: 'https://tidal.com/album/508569176', badge: '/images/badges/listen on tidal.png' },
-  { name: 'YouTube Music', href: 'https://music.youtube.com/playlist?list=OLAK5uy_lC8ZkQgZylt1Qwuxvr0w2rjev9vvnyFtw', badge: '/images/badges/listen on youtube music.png' },
-  { name: 'SoundCloud', href: 'https://soundcloud.com/pyungin46939/sets/kamrein-1', badge: null },
-  { name: 'Deezer', href: 'https://www.deezer.com/us/album/943622131', badge: '/images/badges/listen on deezer.png' },
+  { name: 'Spotify', href: 'https://open.spotify.com/album/5EUG8DRV3dbUrWTfXgjH74', Icon: SpotifyIcon, color: '#1DB954' },
+  { name: 'Apple Music', href: 'https://music.apple.com/album/kamrein', Icon: AppleMusicIcon, color: '#FA2D48' },
+  { name: 'Amazon Music', href: 'https://music.amazon.com/albums/B0GT7JYLD6', Icon: AmazonMusicIcon, color: '#00A8E1' },
+  { name: 'Tidal', href: 'https://tidal.com/album/508569176', Icon: TidalIcon, color: '#00FFFF' },
+  { name: 'YouTube Music', href: 'https://music.youtube.com/playlist?list=OLAK5uy_lC8ZkQgZylt1Qwuxvr0w2rjev9vvnyFtw', Icon: YouTubeIcon, color: '#FF0000' },
+  { name: 'SoundCloud', href: 'https://soundcloud.com/pyungin46939/sets/kamrein-1', Icon: SoundCloudIcon, color: '#FF5500' },
+  { name: 'Deezer', href: 'https://www.deezer.com/us/album/943622131', Icon: DeezerIcon, color: '#FEAA2D' },
 ];
 
 const albums = [
@@ -180,28 +181,23 @@ export function Discography() {
               The latest chapter. P Yungin returns with his most refined project yet. A complete body of work showcasing growth, hunger, and relentless energy.
             </p>
 
-            {/* Streaming platform badges */}
-            <div className="flex flex-wrap gap-3">
+            {/* Streaming platform buttons */}
+            <div className="flex flex-wrap gap-2">
               {featuredAlbum.streamingLinks?.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rough-edge bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-all flex items-center px-3 py-2"
+                  className="group flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] hover:border-white/15 transition-all duration-300"
                 >
-                  {link.badge ? (
-                    <Image 
-                      src={link.badge} 
-                      alt={`Listen on ${link.name}`} 
-                      width={120} 
-                      height={40} 
-                      className="h-8 w-auto object-contain"
-                      style={{ width: 'auto', height: '32px' }}
-                    />
-                  ) : (
-                    <span className="text-white text-xs tracking-wider font-bold uppercase">{link.name}</span>
-                  )}
+                  <link.Icon 
+                    className="w-4 h-4 transition-colors duration-300" 
+                    style={{ color: link.color }}
+                  />
+                  <span className="text-white/70 text-[10px] tracking-[0.15em] font-bold uppercase group-hover:text-white transition-colors">
+                    {link.name}
+                  </span>
                 </a>
               ))}
             </div>
