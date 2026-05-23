@@ -25,8 +25,8 @@ export function LatestRelease() {
         className="relative w-full aspect-video bg-black overflow-hidden"
       >
         <iframe
-          src="https://www.youtube.com/embed/uqMLDJiKaDY?autoplay=0&rel=0&modestbranding=1"
-          title="P Yungin - I Want Me A Grammy (Official Music Video)"
+          src="https://www.youtube.com/embed/2VJyGC9ijfo?autoplay=0&rel=0&modestbranding=1"
+          title="P Yungin - Official Music Video"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           className="absolute inset-0 w-full h-full border-0"
@@ -119,7 +119,7 @@ export function LatestRelease() {
               <span className="hidden sm:inline">APPLE MUSIC</span>
             </a>
             <a
-              href="https://www.youtube.com/watch?v=uqMLDJiKaDY"
+              href="https://www.youtube.com/watch?v=2VJyGC9ijfo"
               target="_blank"
               rel="noopener noreferrer"
               className="rough-edge bg-[#FF0000] text-white text-[10px] md:text-[11px] tracking-[0.15em] md:tracking-[0.2em] font-bold px-4 md:px-6 py-3 md:py-4 hover:brightness-110 transition-all flex items-center gap-2"
