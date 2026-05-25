@@ -25,9 +25,9 @@ export function LatestRelease() {
         className="relative w-full aspect-video bg-black overflow-hidden"
       >
         <iframe
-          src="https://www.youtube.com/embed/uqMLDJiKaDY?autoplay=0&rel=0&modestbranding=1"
-          title="P Yungin - I Want Me A Grammy (Official Music Video)"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          src="https://www.youtube.com/embed/AWgnKxn82cY?rel=0&modestbranding=1"
+          title="P Yungin - I'm High (Official Music Video)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           className="absolute inset-0 w-full h-full border-0"
         />
