@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { InstagramIcon, TikTokIcon, SpotifyIcon, AppleMusicIcon, YouTubeIcon, SoundCloudIcon } from './platform-icons';
+import { InstagramIcon, TikTokIcon, SpotifyIcon, AppleMusicIcon, YouTubeIcon, SoundCloudIcon, TidalIcon, DeezerIcon, AmazonMusicIcon } from './platform-icons';
 
 const socials = [
   { label: 'INSTAGRAM', handle: '@plaqyungin', href: 'https://instagram.com/plaqyungin', Icon: InstagramIcon, color: '#E4405F' },
@@ -11,12 +11,12 @@ const socials = [
 ];
 
 const platforms = [
-  { label: 'SPOTIFY', href: 'https://open.spotify.com/artist/2kxNIMdmDtVtHDAWluq0eN' },
-  { label: 'APPLE MUSIC', href: 'https://music.apple.com/us/artist/p-yungin/1532538175' },
-  { label: 'YOUTUBE', href: 'https://www.youtube.com/@Pyunginn' },
-  { label: 'TIDAL', href: 'https://tidal.com/artist/19137880' },
-  { label: 'DEEZER', href: 'https://www.deezer.com/artist/91495822' },
-  { label: 'AMAZON', href: 'https://music.amazon.com/artist/p-yungin' },
+  { label: 'SPOTIFY', href: 'https://open.spotify.com/artist/2kxNIMdmDtVtHDAWluq0eN', Icon: SpotifyIcon, color: '#1DB954' },
+  { label: 'APPLE MUSIC', href: 'https://music.apple.com/us/artist/p-yungin/1532538175', Icon: AppleMusicIcon, color: '#FC3C44' },
+  { label: 'YOUTUBE MUSIC', href: 'https://www.youtube.com/@Pyunginn', Icon: YouTubeIcon, color: '#FF0000' },
+  { label: 'TIDAL', href: 'https://tidal.com/artist/19137880', Icon: TidalIcon, color: '#FFFFFF' },
+  { label: 'DEEZER', href: 'https://www.deezer.com/artist/91495822', Icon: DeezerIcon, color: '#A238FF' },
+  { label: 'AMAZON MUSIC', href: 'https://music.amazon.com/artist/p-yungin', Icon: AmazonMusicIcon, color: '#25D1DA' },
 ];
 
 export function Connect() {
@@ -89,7 +89,7 @@ export function Connect() {
           {/* Streaming Platforms */}
           <div className="mt-12 pt-12 border-t border-white/10">
             <span className="text-[10px] tracking-[0.3em] text-white/30 font-bold uppercase mb-6 inline-block">Stream & Listen</span>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {platforms.map((p, i) => (
                 <motion.a
                   key={i}
@@ -100,13 +100,18 @@ export function Connect() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
                   viewport={{ once: true }}
-                  className="rough-edge flex items-center justify-center p-4 hover:brightness-110 transition-all bg-[#111]"
+                  className="group rough-edge flex items-center gap-3 px-4 py-4 bg-[#111] border border-white/5 hover:border-white/20 hover:bg-[#161616] transition-all duration-300"
                 >
-                  <img 
-                    src={`/images/badges/${p.label === 'SPOTIFY' ? 'listen on spotify' : p.label === 'APPLE MUSIC' ? 'listen on apple music' : p.label === 'YOUTUBE' ? 'listen on youtube music' : p.label === 'TIDAL' ? 'listen on tidal' : p.label === 'DEEZER' ? 'listen on deezer' : 'listen on amazon music'}.png`}
-                    alt={`Listen on ${p.label}`}
-                    className="h-10 w-auto"
+                  <p.Icon
+                    className="w-6 h-6 shrink-0 text-white/50 group-hover:scale-110 transition-all duration-300"
+                    style={{ color: p.color }}
                   />
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-[8px] tracking-[0.2em] text-white/30 font-bold uppercase">Listen on</span>
+                    <span className="text-[10px] md:text-[11px] tracking-[0.12em] text-white/70 group-hover:text-white font-bold uppercase transition-colors">
+                      {p.label}
+                    </span>
+                  </div>
                 </motion.a>
               ))}
             </div>
